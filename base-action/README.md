@@ -538,7 +538,7 @@ To securely use your Enophic API key:
 
 ```yaml
 # ❌ WRONG - Exposes your API key
-enophic_api_key: "sk-ant-..."
+enophic_api_key: "sk-eno-..."
 ```
 
 **Always do this:**

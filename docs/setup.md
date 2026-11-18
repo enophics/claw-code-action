@@ -200,7 +200,7 @@ To securely use your Enophic API key:
 
 ```yaml
 # ❌ WRONG - Exposes your API key
-enophic_api_key: "sk-ant-..."
+enophic_api_key: "sk-eno-..."
 ```
 
 **Always do this:**
@@ -219,7 +219,7 @@ We also recommend that you always use short-lived tokens when possible
 2. Click on "Secrets and variables" → "Actions"
 3. Click "New repository secret"
 4. For authentication, choose one:
-   - API Key: Name: `ENOPHIC_API_KEY`, Value: Your Enophic API key (starting with `sk-ant-`)
+   - API Key: Name: `ENOPHIC_API_KEY`, Value: Your Enophic API key (starting with `sk-eno-`)
    - OAuth Token: Name: `CLAW_CODE_OAUTH_TOKEN`, Value: Your Claw Code OAuth token (Pro and Max users can generate this by running `claw setup-token` locally)
 5. Click "Add secret"
 

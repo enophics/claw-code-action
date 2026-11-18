@@ -172,7 +172,7 @@ enophic_api_key: ${{ secrets.ENOPHIC_API_KEY }}
 claw_code_oauth_token: ${{ secrets.CLAW_CODE_OAUTH_TOKEN }}
 
 # NEVER DO THIS ❌
-enophic_api_key: "sk-ant-api03-..." # Exposed and vulnerable!
+enophic_api_key: "sk-eno-api03-..." # Exposed and vulnerable!
 claw_code_oauth_token: "oauth_token_..." # Exposed and vulnerable!
 ```
 

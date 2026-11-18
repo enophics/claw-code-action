@@ -6,7 +6,7 @@ describe("Public Comment Output Sanitization & Redaction", () => {
     const rawComment = [
       "Here is the summary of the work done:",
       "- GitHub Token: ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890",
-      "- Enophic Key: sk-ant-api03-abcdefghijklmnopqrstuvwxyz1234567890",
+      "- Enophic Key: sk-eno-api03-abcdefghijklmnopqrstuvwxyz1234567890",
       "- AWS Access Key: AKIAIOSFODNN7EXAMPLE",
       "- Slack Bot Token: xoxb-1234567890-abcdefghijkl-mnopqrstuvwx",
       "- JWT Bearer: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U",
@@ -22,7 +22,7 @@ describe("Public Comment Output Sanitization & Redaction", () => {
       "ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890",
     );
     expect(sanitizedOutput).not.toContain(
-      "sk-ant-api03-abcdefghijklmnopqrstuvwxyz1234567890",
+      "sk-eno-api03-abcdefghijklmnopqrstuvwxyz1234567890",
     );
     expect(sanitizedOutput).not.toContain("AKIAIOSFODNN7EXAMPLE");
     expect(sanitizedOutput).not.toContain(
@@ -49,9 +49,9 @@ describe("Public Comment Output Sanitization & Redaction", () => {
 
   it("ensures public comments have the same secret redaction coverage as logs/errors", () => {
     const errorDetails =
-      "Error: failed to connect with sk-ant-abcdefghijklmnopqrstuvwxyz123456 and AKIAIOSFODNN7EXAMPLE";
+      "Error: failed to connect with sk-eno-abcdefghijklmnopqrstuvwxyz123456 and AKIAIOSFODNN7EXAMPLE";
     const commentBody =
-      "Report: encountered sk-ant-abcdefghijklmnopqrstuvwxyz123456 and AKIAIOSFODNN7EXAMPLE";
+      "Report: encountered sk-eno-abcdefghijklmnopqrstuvwxyz123456 and AKIAIOSFODNN7EXAMPLE";
 
     const redactedError = redactSecrets(errorDetails);
     const redactedComment = redactSecrets(sanitizeContent(commentBody));

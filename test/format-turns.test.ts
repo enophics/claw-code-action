@@ -628,7 +628,7 @@ describe("credential redaction", () => {
   });
 
   test("redacts credentials wrapped in ANSI color codes", () => {
-    const key = "sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-abcdefgh";
+    const key = "sk-eno-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-abcdefgh";
     const data: Turn[] = [
       {
         type: "assistant",

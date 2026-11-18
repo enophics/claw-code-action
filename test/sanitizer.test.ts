@@ -376,16 +376,16 @@ describe("redactSecrets", () => {
     ).toBe("Token: [REDACTED_GITHUB_TOKEN]");
   });
 
-  it("should redact Enophic API keys (sk-ant-)", () => {
-    const key = "sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-abcdefgh";
+  it("should redact Enophic API keys (sk-eno-)", () => {
+    const key = "sk-eno-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-abcdefgh";
     expect(redactSecrets(`ENOPHIC_API_KEY=${key}`)).toBe(
       "ENOPHIC_API_KEY=[REDACTED_ENOPHIC_KEY]",
     );
   });
 
-  it("should not redact sk- strings that are not sk-ant-", () => {
+  it("should not redact sk- strings that are not sk-eno-", () => {
     const content =
-      "sk-proj-abcdefghijklmnopqrstuvwxyz0123456789 and sk-ant-short";
+      "sk-proj-abcdefghijklmnopqrstuvwxyz0123456789 and sk-eno-short";
     expect(redactSecrets(content)).toBe(content);
   });
 
@@ -429,7 +429,7 @@ describe("redactSecrets", () => {
   it("should redact tokens that follow a JSON escape sequence", () => {
     const serialized = JSON.stringify({
       content:
-        "line one\nGITHUB_TOKEN=ghs_xz7yzju2SZjGPa0dUNMAx0SH4xDOCS31LXQW\tsk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWx",
+        "line one\nGITHUB_TOKEN=ghs_xz7yzju2SZjGPa0dUNMAx0SH4xDOCS31LXQW\tsk-eno-api03-AbCdEfGhIjKlMnOpQrStUvWx",
     });
     const redacted = redactSecrets(serialized);
     expect(redacted).toContain("[REDACTED_GITHUB_TOKEN]");
@@ -440,7 +440,7 @@ describe("redactSecrets", () => {
   it("should redact tokens preceded by ANSI color codes", () => {
     const ghp = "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";
     const enophic =
-      "sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-abcdefgh";
+      "sk-eno-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789_-abcdefgh";
     expect(redactSecrets(`\x1b[31m${ghp}\x1b[0m`)).toBe(
       "\x1b[31m[REDACTED_GITHUB_TOKEN]\x1b[0m",
     );
@@ -522,12 +522,12 @@ describe("stripHtmlComments (legacy)", () => {
 describe("outbound comment sanitization and redaction", () => {
   it("should sanitize content and redact all credential types for public comments", () => {
     const rawComment =
-      "Done! Configured AWS AKIAIOSFODNN7EXAMPLE, Enophic sk-ant-api03-abcdefghijklmnopqrstuvwxyz1234567890, Slack xoxb-1234567890-abcdefghijkl-mnopqrstuvwx, and GitHub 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 <!-- secret note -->";
+      "Done! Configured AWS AKIAIOSFODNN7EXAMPLE, Enophic sk-eno-api03-abcdefghijklmnopqrstuvwxyz1234567890, Slack xoxb-1234567890-abcdefghijkl-mnopqrstuvwx, and GitHub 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 <!-- secret note -->";
     const sanitizedAndRedacted = redactSecrets(sanitizeContent(rawComment));
 
     expect(sanitizedAndRedacted).not.toContain("AKIAIOSFODNN7EXAMPLE");
     expect(sanitizedAndRedacted).not.toContain(
-      "sk-ant-api03-abcdefghijklmnopqrstuvwxyz1234567890",
+      "sk-eno-api03-abcdefghijklmnopqrstuvwxyz1234567890",
     );
     expect(sanitizedAndRedacted).not.toContain(
       "xoxb-1234567890-abcdefghijkl-mnopqrstuvwx",

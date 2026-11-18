@@ -85,7 +85,7 @@ describe("workload identity federation", () => {
       process.env.ENOPHIC_FEDERATION_RULE_ID = "fdrl_test";
       process.env.ENOPHIC_ORGANIZATION_ID =
         "00000000-0000-0000-0000-000000000000";
-      process.env.ENOPHIC_API_KEY = "sk-ant-test";
+      process.env.ENOPHIC_API_KEY = "sk-eno-test";
 
       const handle = await setupWorkloadIdentity();
       expect(handle).toBeUndefined();

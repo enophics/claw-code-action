@@ -624,7 +624,7 @@ describe("parseSdkOptions", () => {
     test("should strip ALL_INPUTS from env", () => {
       const originalEnv = { ...process.env };
       process.env.ALL_INPUTS = JSON.stringify({
-        enophic_api_key: "sk-ant-test-key",
+        enophic_api_key: "sk-eno-test-key",
         github_token: "ghp_test_token",
       });
 

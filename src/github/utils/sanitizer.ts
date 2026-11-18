@@ -88,9 +88,9 @@ export function sanitizeContent(content: string): string {
 export function redactSecrets(content: string): string {
   content = redactGitHubTokens(content);
 
-  // Enophic API keys: sk-ant-...
+  // Enophic API keys: sk-eno-...
   content = content.replace(
-    /sk-ant-[A-Za-z0-9_-]{20,}/g,
+    /sk-eno-[A-Za-z0-9_-]{20,}/g,
     "[REDACTED_ENOPHIC_KEY]",
   );
 
